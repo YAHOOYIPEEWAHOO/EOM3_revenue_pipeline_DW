@@ -7,11 +7,12 @@ import random as rng
 
 def clean_payments(payments: pd.DataFrame) -> pd.DataFrame:
     """Remove incomplete and repeated rows, then add the month and an unreturned flag."""
-    payments = payments.dropna()
     payments = payments.drop_duplicates(subset="payment_id")
+    print(payments)
+    mask=payments["return_date"] == pd.NaT
     return payments.assign(
         month=payments["payment_date"].dt.to_period("M").dt.to_timestamp(),
-        unreturned=payments["return_date"].isna(),
+        unreturned=payments["return_date"].isna()
     )
 
 

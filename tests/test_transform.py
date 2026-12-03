@@ -88,5 +88,5 @@ def test_clean_targets_keeps_only_the_latest_submission():
 def test_clean_payments_keeps_unreturned_rentals():
     """A payment whose film hasn't come back yet is still revenue."""
     payments = clean_payments(make_payments(["2007-03-20", None]))
-    print(payments['unreturned'][0:2])
-    assert payments['unreturned'][0:2].to_list() == [False,True]
+    print(make_payments(["2007-03-20", None]))
+    assert payments['unreturned'][0:2].to_list() == [0,1]

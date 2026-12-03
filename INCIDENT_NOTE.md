@@ -94,6 +94,31 @@ Source: �60,797.86 from 14,414 payments
 Totals match the source: False
 ```
 
+### Fault 4
+
+- **Symptom:** *Customer services, 09:05. The report says there were no payments for unreturned rentals in any month. We know a film rented from store 2 in March has never come back.*
+- **Root cause:** within transform.clean_payments(), null return dates do not return `True` when checked<br>
+because they are dropped before being checked.
+- **Fix:** Removed dropping clause that dropped null return dates.
+- **Prevention:** If handling nulls, don't remove them until you have finished using them.
+
+## Checks after the fixes
+
+```
+submitted =  pd.to_datetime(targets["submitted"], dayfirst=True)
+ store_id      month  revenue  payments  unreturned  target_gbp  pct_of_target
+        1 2007-02-01  4136.19       981           0        4000          103.4
+        2 2007-02-01  4215.65      1035           0        4100          102.8
+        1 2007-03-01 11826.23      2777           0       12000           98.6
+        2 2007-03-01 12060.33      2867           1       11800          102.2
+        1 2007-04-01 11379.15      2685           0       14000           81.3
+        2 2007-04-01 11456.42      2758           0       13500           84.9
+Loaded 6 rows into dw_store_monthly_revenue
+Loaded: �55,073.97 from 13,103 payments
+Source: �60,797.86 from 14,414 payments
+Totals match the source: False
+```
+
 ## Anything still open
 
 Faults you suspect but didn't fix, or questions you would ask the business.
