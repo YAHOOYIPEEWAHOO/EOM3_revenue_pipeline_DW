@@ -119,6 +119,3 @@ Source: �60,797.86 from 14,414 payments
 Totals match the source: False
 ```
 
-## Anything still open
-
-Faults you suspect but didn't fix, or questions you would ask the business.
