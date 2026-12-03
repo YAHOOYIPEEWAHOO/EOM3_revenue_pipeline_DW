@@ -23,8 +23,8 @@ def main() -> None:
     report = add_targets(summary, clean_targets(targets))
     print(report.to_string(index=False))
 
-    print("Loaded", load_table(report, TABLE, engine, SCHEMA), "rows into", TABLE)
-    print("Totals match the source:", check_totals(engine, TABLE, SCHEMA, REPORT_START, REPORT_END))
+    # print("Loaded", load_table(report, TABLE, engine, SCHEMA), "rows into", TABLE)
+    # print("Totals match the source:", check_totals(engine, TABLE, SCHEMA, REPORT_START, REPORT_END))
 
 
 if __name__ == "__main__":

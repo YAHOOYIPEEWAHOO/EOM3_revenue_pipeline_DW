@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import pandas as pd
+import random as rng
 
 
 def clean_payments(payments: pd.DataFrame) -> pd.DataFrame:
@@ -26,10 +27,13 @@ def summarise_by_store_month(payments: pd.DataFrame) -> pd.DataFrame:
 def clean_targets(targets: pd.DataFrame) -> pd.DataFrame:
     """Turn finance's file into store_id, month and target_gbp."""
     store_id = targets["store"].str.lower().str.extract(r"store[^A-Za-z0-9](\d+)")[0]
+    submitted =  pd.to_datetime(targets["submitted"], dayfirst=True)
     month_start = pd.to_datetime(targets["month_start"], dayfirst=True)
+    sub_to_month = pd.concat({"month" : month_start, "submission" : submitted }, axis=1)
+    sub_to_month.fillna(pd.Timestamp(day=1,month=1,year=1990))
     return pd.DataFrame({
         "store_id": pd.to_numeric(store_id).astype("Int64"),
-        "month": month_start,
+        "month": sub_to_month.max(axis=1),
         "target_gbp": targets["target_gbp"],
     })
 

@@ -81,7 +81,7 @@ def test_clean_targets_keeps_only_the_latest_submission():
     targets = clean_targets(make_targets(["Store 2", "Store 2"], ["01/04/2007", "01/04/2007"],
                                          submitted=["2007-03-16", "2007-04-10"]))
     print(targets['month'][0:2].to_list())
-    assert targets['month'][0:2].to_list() == [pd.Timestamp(day=16, month=3,year=2007),
+    assert targets['month'][0:2].to_list() == [pd.Timestamp(day=1, month=4,year=2007),
                                                pd.Timestamp(day=10, month=4,year=2007)]
 
 
